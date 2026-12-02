@@ -32,5 +32,6 @@ Nik Vassev is a multi-time exited tech founder, brand strategist and growth mark
 - Social: https://twitter.com/nikvassev · https://www.linkedin.com/in/nikvassev · https://www.instagram.com/nikvassev/
 
 ## Writing
+- [How to Read Google's New AI Reports in Search Console](https://nikvassev.com/resources/how-to-read-googles-new-ai-reports-in-search-console): Google's new Search Console AI reports show clicks, CTR and impression share by query group. Which number a founder should watch, and how to turn gaps into a PR and content list.
 - [Signal-Based Selling for Startups: How to Reach Buyers the Week They Need You](https://nikvassev.com/resources/signal-based-selling-for-startups): How to pick the few buying signals that mean a company needs you now, find them in public, write to what you found, and run each play as a daily routine.
 - [How to get AI to recommend your business over your competitors](https://nikvassev.com/resources/how-to-get-ai-to-recommend-your-business-over-your-competitors): Buyers build an AI shortlist before they reach your site. How to get named, from a niche you can own, to proof, to earned coverage.
