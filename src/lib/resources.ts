@@ -1,4 +1,5 @@
 import { faqs as aiRecommendFaqs } from "@/content/blog/how-to-get-ai-to-recommend-your-business-over-your-competitors";
+import { faqs as gscAiReportsFaqs } from "@/content/blog/how-to-read-googles-new-ai-reports-in-search-console";
 import { shapeLine } from "@/lib/shape-line";
 import { siteConfig } from "@/lib/site";
 
@@ -116,6 +117,66 @@ export const guides: Guide[] = [
 ];
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "how-to-read-googles-new-ai-reports-in-search-console",
+    title: "How to Read Google's New AI Reports in Search\u00a0Console",
+    metaTitle: "How to Read Google's AI Search Console Reports",
+    excerpt:
+      "Google finally started showing site owners how many clicks its AI sends them, and the new Search Console reports are the first real data most founders will get on how their company shows up in AI\u00a0search.",
+    description:
+      "Google's new Search Console AI reports show clicks and impression share. Here's which number a founder should watch and how to turn gaps into a PR list.",
+    date: "2026-12-02",
+    publishAt: "2026-12-02T09:00:00-05:00",
+    readingMinutes: 6,
+    cover: "/blog/how-to-read-googles-new-ai-reports-in-search-console/cover.png",
+    coverAlt: "Cream card with the title How to Read Google's New AI Reports in Search Console and three labels: AI clicks and CTR, Impression share and Query groups",
+    coverWidth: 1280,
+    coverHeight: 720,
+    shareImage: "/blog/how-to-read-googles-new-ai-reports-in-search-console/og.jpg",
+    keywords: [
+      "Search Console AI reports",
+      "AI impression share",
+      "query groups",
+      "AI Mode",
+      "AI search",
+    ],
+    wordCount: 1100,
+    authorUrl: "https://www.nikvassev.com",
+    sameAs: [
+      "https://www.linkedin.com/in/nikvassev",
+      "https://twitter.com/nikvassev",
+      "https://www.instagram.com/nikvassev/",
+      "https://www.storylinepros.com/about#nik-vassev",
+      "https://guideiq.ai",
+    ],
+    citations: [
+      {
+        name: "Google Search Central, Deeper insights into your Search generative AI and property group performance in Search Console (1 Dec 2026)",
+        url: "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+      },
+      {
+        name: "Google, New Google Search updates for audience and AI insights (1 Dec 2026)",
+        url: "https://blog.google/products-and-platforms/products/search/discovery-updates-insights/",
+      },
+      {
+        name: "TechCrunch, Google expands its tools for publishers as search traffic dries up (1 Dec 2026)",
+        url: "https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/",
+      },
+      {
+        name: "Search Engine Roundtable, Google AI Mode & AI Overview Click Through Rates Aren't All Bad (2 Dec 2026)",
+        url: "https://www.seroundtable.com/google-ai-mode-ai-overview-ctr-42658.html",
+      },
+      {
+        name: "Search Engine Roundtable, New Google Search Console Generative AI Click, Query & Impression Share Data (1 Dec 2026)",
+        url: "https://www.seroundtable.com/google-search-console-generative-ai-data-42650.html",
+      },
+      {
+        name: "Search Engine Land, Google Search Console adds AI click data, query groups, impression share and more",
+        url: "https://searchengineland.com/google-search-console-adds-ai-click-data-query-groups-impression-share-more-503204",
+      },
+    ],
+    faqs: [...gscAiReportsFaqs],
+  },
   {
     slug: "how-to-get-ai-to-recommend-your-business-over-your-competitors",
     title: "How to get AI to recommend your business over your competitors",

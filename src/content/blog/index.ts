@@ -12,8 +12,10 @@ import { PostBody as briefingBody } from "./how-to-build-a-daily-briefing-system
 import { PostBody as brandAlignedBody } from "./why-brand-aligned-marketing-wins";
 import { PostBody as aeoBody } from "./how-to-rank-on-ai-search-in-2026-the-aeo-playbook-for-founders";
 import { PostBody as founderLedBody } from "./founder-led-marketing-no-one-cares-about-your-product";
+import { PostBody as gscAiReportsBody } from "./how-to-read-googles-new-ai-reports-in-search-console";
 
 export const postBodies: Record<string, ComponentType> = {
+  "how-to-read-googles-new-ai-reports-in-search-console": gscAiReportsBody,
   "how-to-get-ai-to-recommend-your-business-over-your-competitors": aiRecommendBody,
   "founder-led-marketing-no-one-cares-about-your-product": founderLedBody,
   "what-is-narrative-engineering": narrativeEngineeringBody,
