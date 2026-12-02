@@ -79,7 +79,7 @@ export const html = `<section class="blog-takeaways">
 
 <figure>
   <img src="/blog/how-to-read-googles-new-ai-reports-in-search-console/gsc-ai-mode-search-type.png" alt="Search Console Performance report with the Search type filter open, listing Web, Image, Video and News, with red arrows pointing to the Search type button and to AI Mode" width="1502" height="1070" loading="lazy" decoding="async" />
-  <figcaption>The Search type filter in the Search Console Performance report, with AI Mode marked by the red arrows.</figcaption>
+  <figcaption>The Search type filter in Search Console, with AI Mode marked in red.</figcaption>
 </figure>
 
 <h2 id="why-will-the-click-numbers-look-so-small">Why will the click numbers look so small?</h2>

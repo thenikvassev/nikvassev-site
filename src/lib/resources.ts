@@ -119,10 +119,10 @@ export const guides: Guide[] = [
 export const blogPosts: BlogPost[] = [
   {
     slug: "how-to-read-googles-new-ai-reports-in-search-console",
-    title: "How to Read Google's New AI Reports in Search Console",
+    title: "How to Read Google's New AI Reports in Search\u00a0Console",
     metaTitle: "How to Read Google's AI Search Console Reports",
     excerpt:
-      "Google finally started showing site owners how many clicks its AI sends them, and the new Search Console reports are the first real data most founders will get on how their company shows up in AI search.",
+      "Google finally started showing site owners how many clicks its AI sends them, and the new Search Console reports are the first real data most founders will get on how their company shows up in AI\u00a0search.",
     description:
       "Google's new Search Console AI reports show clicks and impression share. Here's which number a founder should watch and how to turn gaps into a PR list.",
     date: "2026-12-02",
