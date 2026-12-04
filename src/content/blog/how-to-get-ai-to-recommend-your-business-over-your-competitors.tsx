@@ -169,7 +169,7 @@ export const html = `<section class="blog-takeaways">
   <p>Want to see where you stand? Get a <a href="https://www.storylinepros.com/ai-visibility-audit" target="_blank" rel="noopener noreferrer">free AI Visibility Audit</a> from Storyline Pros, or move the plan forward with an <a href="https://www.storylinepros.com/ai-visibility-boost" target="_blank" rel="noopener noreferrer">AI Visibility Boost</a>.</p>
 </aside>
 
-<p>If you want help getting your company into those answers, <a href="https://cal.com/nik-vassev/30min" target="_blank" rel="noopener noreferrer">book 30 minutes with me</a> and my team at Storyline Pros.</p>
+<p>If you want help getting your company into those answers, <a href="https://www.storylinepros.com/ai-visibility-audit" target="_blank" rel="noopener noreferrer">get an AI visibility audit from Storyline Pros</a>.</p>
 
 <h2 id="sources">Sources</h2>
 
