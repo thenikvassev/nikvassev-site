@@ -169,7 +169,7 @@ export const html = `<p>Narrative engineering is the systematic process of optim
 
 <p>Your buyers are going to hear an explanation of your category before they ever talk to you. Today a model probably writes the first version of it, from sources you either shaped or ignored. Narrative engineering is how you decide what that explanation says, prove it in places buyers and AI systems trust, and check that it sticks.</p>
 
-<p>If you want to see how your company is described in AI answers today and what it would take to change that, <a href="https://cal.com/nik-vassev/30min" target="_blank" rel="noopener noreferrer">book a strategy session with me</a>. We will look at your category, the prompts that matter for your buyers and where your story is getting lost.</p>
+<p>If you want to see how your company is described in AI answers today and what it would take to change that, <a href="https://www.storylinepros.com/ai-visibility-audit" target="_blank" rel="noopener noreferrer">get an AI visibility audit from Storyline Pros</a>. It looks at your category, the prompts that matter for your buyers and where your story is getting lost.</p>
 `;
 
 export function PostBody() {
