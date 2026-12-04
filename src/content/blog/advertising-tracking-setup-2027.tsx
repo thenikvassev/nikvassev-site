@@ -262,7 +262,7 @@ export const html = `<nav class="blog-toc" aria-label="On this page">
 
 <p>If you only get one thing done this week, make it the Meta Pixel, tested with Pixel Helper before your first ad is approved. Everything else on this list can be fixed in the middle of a campaign, but a pixel that wasn't running last month can't go back and collect last month's visitors. I hope this saves you a few wasted ad dollars!</p>
 
-<p>If you'd like me to look over your setup before you launch, you can <a href="https://cal.com/nik-vassev/30min" target="_blank" rel="noopener noreferrer">book a strategy session</a>.</p>
+<p>If you'd like me to look over your setup before you launch, you can book a strategy session at <a href="https://cal.com/nik-vassev/30min" target="_blank" rel="noopener noreferrer">https://cal.com/nik-vassev/30min</a>.</p>
 
 <p>Nik</p>
 `;
