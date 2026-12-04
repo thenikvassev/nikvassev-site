@@ -217,7 +217,7 @@ export const html = `<nav class="blog-toc" aria-label="On this page">
 
 <h3 id="how-do-you-get-your-email-ready-before-the-ad-traffic-arrives">How do you get your email ready before the ad traffic arrives?</h3>
 
-<p>Paid traffic gets you the signup and email is what turns that signup into a customer, so the follow-up has to be live before the first click. I use <a href="https://nitrosend.com/?via=nik" target="_blank" rel="noopener noreferrer">Nitrosend</a> for this (<a href="https://nitrosend.com/?via=nik" target="_blank" rel="noopener noreferrer">https://nitrosend.com/?via=nik</a>), though the steps are the same in any email tool.</p>
+<p>Paid traffic gets you the signup and email is what turns that signup into a customer, so the follow-up has to be live before the first click. I use <a href="https://nitrosend.com/?via=nik" target="_blank" rel="noopener noreferrer">Nitrosend</a> for this, though the steps are the same in any email tool.</p>
 
 <ol>
   <li>Create an account and let the tool build your brand kit from your website.</li>
