@@ -260,9 +260,9 @@ export const html = `<nav class="blog-toc" aria-label="On this page">
   <p>For small volume, probably. Once you pass about 50 sends a day I'd move to a separate warmed-up inbox so your everyday email isn't the one that ends up in spam.</p>
 </section>
 
-<p>If you only get one thing done this week, make it the Meta Pixel, tested with Pixel Helper before your first ad is approved. Everything else on this list can be fixed in the middle of a campaign, but a pixel that wasn't running last month can't go back and collect last month's visitors. I hope this saves you a few wasted ad dollars!</p>
+<p>If you only get one thing done this week, make it the Meta Pixel, tested with Pixel Helper before your first ad is approved. Everything else on this list can be fixed in the middle of a campaign, but a pixel that wasn't running last month can't go back and collect last month's visitors. Set it up now and your first campaign of 2027 starts with every visitor counted from day one.</p>
 
-<p>If you'd like me to look over your setup before you launch, you can book a strategy session at <a href="https://cal.com/nik-vassev/30min" target="_blank" rel="noopener noreferrer">https://cal.com/nik-vassev/30min</a>.</p>
+<p>If you want a setup like this every week before your launch, <a href="/newsletter">join my newsletter</a>. Each issue is one practical system you can put in place that week.</p>
 
 <p>Nik</p>
 `;
