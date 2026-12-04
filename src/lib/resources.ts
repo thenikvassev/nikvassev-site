@@ -48,6 +48,8 @@ export type BlogPost = {
   sameAs?: string[];
   citations?: { name: string; url: string }[];
   faqs?: { question: string; answer: string }[];
+  /** Article footer primary CTA. Defaults to the newsletter. */
+  footerCta?: "newsletter" | "audit";
 };
 
 export const guides: Guide[] = [
@@ -157,6 +159,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-read-googles-new-ai-reports-in-search-console",
+    footerCta: "audit",
     title: "How to Read Google's New AI Reports in Search\u00a0Console",
     metaTitle: "How to Read Google's AI Search Console Reports",
     excerpt:
@@ -217,6 +220,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-get-ai-to-recommend-your-business-over-your-competitors",
+    footerCta: "audit",
     title: "How to get AI to recommend your business over your competitors",
     metaTitle: "How to get AI to recommend your business",
     excerpt:
@@ -320,6 +324,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "what-is-narrative-engineering",
+    footerCta: "audit",
     title: "What is narrative engineering? A founder's guide for tech startups",
     metaTitle: "What Is Narrative Engineering? A Guide for Tech Startups",
     excerpt:
@@ -335,6 +340,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "when-a-pr-retainer-stops-moving-the-needle",
+    footerCta: "audit",
     title:
       "When a PR Retainer Stops Moving the Needle (and What to Measure Instead)",
     metaTitle: "When a PR Retainer Stops Moving the Needle",
@@ -351,6 +357,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "geo-vs-seo-misses-the-real-gap",
+    footerCta: "audit",
     title:
       "GEO vs SEO Misses the Real Gap: Why Tech Brands Need PR and AI Visibility Together",
     metaTitle: "GEO vs SEO Misses the Real Gap",
@@ -379,6 +386,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "what-ai-search-actually-rewards",
+    footerCta: "audit",
     title: "What AI search actually rewards (and why your blog fire hose fails)",
     excerpt:
       "One of the biggest shifts in marketing since the dawn of the internet is currently happening. Those who take advantage will be granted a large amount of traffic and customers by AI engines.",
@@ -441,6 +449,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-rank-on-ai-search-in-2026-the-aeo-playbook-for-founders",
+    footerCta: "audit",
     title: "How to Rank on AI Search in 2026",
     excerpt:
       "Most founders are invisible to AI search and have no idea. They are optimizing for Google rankings while Perplexity, ChatGPT, and Claude quietly become the first place their customers go for answers. By the time they notice the traffic shift, the brands that moved early will already own the citations.",

@@ -115,6 +115,7 @@ function BlogPostingJsonLd({ post }: { post: BlogPost }) {
 
 export function BlogArticle({ post, Body }: Props) {
   const isAnimatedCover = post.cover.endsWith(".gif");
+  const footerCta = post.footerCta ?? "newsletter";
 
   return (
     <article className="blog-article">
@@ -163,17 +164,25 @@ export function BlogArticle({ post, Body }: Props) {
           ← Resources
         </Link>
         <div className="blog-article-ctas">
-          <a
-            href={siteConfig.bookingUrl}
-            className="pill-btn-primary"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Book a call
-          </a>
-          <Link href="/newsletter" className="pill-btn-secondary">
-            Get the newsletter
-          </Link>
+          {footerCta === "audit" ? (
+            <a
+              href="https://www.storylinepros.com/ai-visibility-audit"
+              className="pill-btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get an AI visibility audit
+            </a>
+          ) : (
+            <Link href="/newsletter" className="pill-btn-primary">
+              Join the newsletter
+            </Link>
+          )}
+          {footerCta === "audit" && (
+            <Link href="/newsletter" className="pill-btn-secondary">
+              Get the newsletter
+            </Link>
+          )}
         </div>
       </footer>
     </article>
