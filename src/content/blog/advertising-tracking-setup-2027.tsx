@@ -3,7 +3,7 @@ import { BlogHtml } from "@/components/BlogHtml";
 export const faqs = [
   {
     question: "What is advertising tracking?",
-    answer: "It's the setup that links each ad click to what the visitor does on your site, using pixels, analytics events, and tagged links, so you can measure cost per signup or sale instead of only clicks.",
+    answer: "It's the setup that links each ad click to what the visitor does on your site, using pixels, analytics events and tagged links, so you can measure cost per signup or sale instead of only clicks.",
   },
   {
     question: "Do I need the Conversions API if I already have the Meta Pixel?",
@@ -11,7 +11,7 @@ export const faqs = [
   },
   {
     question: "What are UTM parameters?",
-    answer: "They're tags on the end of a link (source, medium, campaign, and content) that tell GA4 where a visit came from. Use the same lowercase format on every paid link.",
+    answer: "They're tags on the end of a link (source, medium, campaign and content) that tell GA4 where a visit came from. Use the same lowercase format on every paid link.",
   },
   {
     question: "How long before GA4 conversions show up in Google Ads?",
@@ -46,7 +46,7 @@ export const html = `<nav class="blog-toc" aria-label="On this page">
 
 <p>The most expensive mistake in paid advertising is also the easiest one to make, which is spending your first dollars before your website can tell you which ad produced which signup. Once the money is gone you can't get that data back, and a pixel that wasn't installed yet can't go back and collect the visitors you already paid for.</p>
 
-<p>This week I put together a setup list for a client launching in January, and this post is that list rewritten for any founder getting ready for a first paid campaign in 2027. It covers Search Console, the Meta Pixel, GA4, UTM tags, and your email tool in the order I'd set them up, and by the end you'll know exactly what needs to be working before the first ad goes live.</p>
+<p>This week I put together a setup list for a client launching in January, and this post is that list rewritten for any founder getting ready for a first paid campaign in 2027. It covers Search Console, the Meta Pixel, GA4, UTM tags and your email tool in the order I'd set them up, and by the end you'll know exactly what needs to be working before the first ad goes live.</p>
 
 <p>I'm writing this for founders who run their own launch or manage an agency, because both need the same thing: a site where every signup can be traced back to its source within a few minutes. If all you have is a landing page and a waitlist form you still need every step below, just in a smaller version.</p>
 
@@ -126,9 +126,9 @@ export const html = `<nav class="blog-toc" aria-label="On this page">
 
 <h3 id="where-should-your-blog-live-so-advertising-and-search-work-together">Where should your blog live so advertising and search work together?</h3>
 
-<p>If you plan to publish content alongside your ads, put it in a subfolder on your main domain, like yourdomain.com/learn/, instead of a subdomain like blog.yourdomain.com. That's what I recommend because everything you publish then builds on the one domain you're already investing in, and the path itself can be learn, blog, or resources as long as you pick one and stick with it.</p>
+<p>If you plan to publish content alongside your ads, put it in a subfolder on your main domain, like yourdomain.com/learn/, instead of a subdomain like blog.yourdomain.com. That's what I recommend because everything you publish then builds on the one domain you're already investing in, and the path itself can be learn, blog or resources as long as you pick one and stick with it.</p>
 
-<p>You'll also need to confirm how your site ships, since a custom React app usually needs a developer to add the new section. The last decision is how approvals work, meaning whether you review every topic before it's written or only the first batch before letting it run. For the client I mentioned the plan is one post a day with a backlink on roughly every other post, all written from approved Brand DNA so the posts match the product, pricing, and features.</p>
+<p>You'll also need to confirm how your site ships, since a custom React app usually needs a developer to add the new section. The last decision is how approvals work, meaning whether you review every topic before it's written or only the first batch before letting it run. For the client I mentioned the plan is one post a day with a backlink on roughly every other post, all written from approved Brand DNA so the posts match the product, pricing and features.</p>
 
 <h3 id="how-do-you-set-up-the-meta-pixel-on-a-single-page-app">How do you set up the Meta Pixel on a single-page app?</h3>
 
@@ -154,7 +154,7 @@ export const html = `<nav class="blog-toc" aria-label="On this page">
 <p>Meta Pixel Helper is Meta's Chrome browser extension, and I'd run it every time you add a landing page or a new event.</p>
 
 <ol>
-  <li>Install the extension, open your site, and click through your key pages, then confirm PageView fires once on each route.</li>
+  <li>Install the extension, open your site and click through your key pages, then confirm PageView fires once on each route.</li>
   <li>Complete a test signup and confirm Lead (and CompleteRegistration if you use it) fires once.</li>
   <li>Open the Test Events tool in Events Manager, enter your site address and confirm PageView and your signup events arrive within a few minutes.</li>
   <li>Look for duplicates. Multiple events for one action will ruin your data and muddle attribution, and the usual causes are a pixel installed in two places (index.html and Tag Manager, for example) or an event fired on both the click and the success.</li>
@@ -177,7 +177,7 @@ export const html = `<nav class="blog-toc" aria-label="On this page">
 
 <h3 id="what-are-utm-parameters-and-what-format-should-paid-traffic-use">What are UTM parameters and what format should paid traffic use?</h3>
 
-<p>UTM parameters are tags you add to the end of a link so GA4 knows where a visitor came from. If every ad uses a different naming style your reports split into rows nobody can compare, so pick one format and use it on every paid link across Meta, Reddit, Google, and anything else.</p>
+<p>UTM parameters are tags you add to the end of a link so GA4 knows where a visitor came from. If every ad uses a different naming style your reports split into rows nobody can compare, so pick one format and use it on every paid link across Meta, Reddit, Google and anything else.</p>
 
 <div class="table-wrap">
 <table>
@@ -192,7 +192,7 @@ export const html = `<nav class="blog-toc" aria-label="On this page">
 <tr>
 <td>utm_source</td>
 <td>The platform</td>
-<td>meta, reddit, or google</td>
+<td>meta, reddit or google</td>
 </tr>
 <tr>
 <td>utm_medium</td>
@@ -224,7 +224,7 @@ export const html = `<nav class="blog-toc" aria-label="On this page">
   <li>Connect a sending subdomain such as send.yourdomain.com and add the DNS records the tool gives you, because sending from your own domain lands in inboxes more reliably than the default address.</li>
   <li>If you'll send more than about 50 emails a day, use a separate warmed-up inbox just for marketing instead of your main one. Email reputation is easy to lose and slow to rebuild, and a large list makes that risk real, so your everyday email shouldn't be the one taking it.</li>
   <li>Import your signup list as a CSV with an email column.</li>
-  <li>Build one flow for each segment of your list, triggered when someone is added to the list, with a pre-welcome, a welcome, and a follow-up email and waits between each step. Test it on yourself before you turn it on.</li>
+  <li>Build one flow for each segment of your list, triggered when someone is added to the list, with a pre-welcome, a welcome and a follow-up email and waits between each step. Test it on yourself before you turn it on.</li>
   <li>Once the list is in, run a campaign to people who signed up earlier and haven't converted yet.</li>
 </ol>
 
@@ -237,7 +237,7 @@ export const html = `<nav class="blog-toc" aria-label="On this page">
   <li>Pixel Helper shows PageView once per route.</li>
   <li>A test signup fires Lead once and appears in Test Events.</li>
   <li>GA4 records the signup as a key event.</li>
-  <li>If you're running Google Ads, the link, auto-tagging, and conversion import are all on.</li>
+  <li>If you're running Google Ads, the link, auto-tagging and conversion import are all on.</li>
   <li>Every ad link carries your UTM format.</li>
   <li>Your sending domain is verified and the welcome flow works when you test it on yourself.</li>
 </ul>
@@ -247,11 +247,11 @@ export const html = `<nav class="blog-toc" aria-label="On this page">
 <section class="blog-faq">
   <h2 id="faq">Advertising tracking questions founders ask</h2>
   <h3>What is advertising tracking?</h3>
-  <p>It's the setup that links each ad click to what the visitor does on your site, using pixels, analytics events, and tagged links, so you can measure cost per signup or sale instead of only clicks.</p>
+  <p>It's the setup that links each ad click to what the visitor does on your site, using pixels, analytics events and tagged links, so you can measure cost per signup or sale instead of only clicks.</p>
   <h3>Do I need the Conversions API if I already have the Meta Pixel?</h3>
   <p>The pixel is enough to start, but the Conversions API recovers events that browsers block. If you add it, share one event ID between browser and server events so Meta can deduplicate them.</p>
   <h3>What are UTM parameters?</h3>
-  <p>They're tags on the end of a link (source, medium, campaign, and content) that tell GA4 where a visit came from. Use the same lowercase format on every paid link.</p>
+  <p>They're tags on the end of a link (source, medium, campaign and content) that tell GA4 where a visit came from. Use the same lowercase format on every paid link.</p>
   <h3>How long before GA4 conversions show up in Google Ads?</h3>
   <p>It can take a day or two after you link the accounts and import the key event, so set it up before launch day.</p>
   <h3>What is Meta Pixel Helper?</h3>
