@@ -1,3 +1,4 @@
+import { faqs as advertisingTrackingFaqs } from "@/content/blog/advertising-tracking-setup-2027";
 import { faqs as aiRecommendFaqs } from "@/content/blog/how-to-get-ai-to-recommend-your-business-over-your-competitors";
 import { faqs as gscAiReportsFaqs } from "@/content/blog/how-to-read-googles-new-ai-reports-in-search-console";
 import { shapeLine } from "@/lib/shape-line";
@@ -117,6 +118,43 @@ export const guides: Guide[] = [
 ];
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "advertising-tracking-setup-2027",
+    title: "Advertising Tracking Setup 2027: How to Prepare Your Website for Advertising",
+    metaTitle: "Advertising Tracking Setup 2027: Prep Your Site for Ads",
+    excerpt:
+      "The most expensive mistake in paid advertising is also the easiest one to make, which is spending your first dollars before your website can tell you which ad produced which signup. Once the money is gone you can't get that data back, and a pixel that wasn't installed yet can't go back and collect the visitors you already paid for.",
+    description:
+      "Set up advertising tracking before your first ad: Search Console, Meta Pixel, Conversions API, GA4, UTMs and email, in the order I'd do it.",
+    date: "2026-12-04",
+    publishAt: "2026-12-04T09:00:00-05:00",
+    readingMinutes: 12,
+    cover: "/blog/advertising-tracking-setup-2027/cover.webp",
+    coverAlt: "2027 Easy to Implement Ads Tracking Guide over a crowded Times Square at night",
+    coverWidth: 1920,
+    coverHeight: 1080,
+    shareImage: "/blog/advertising-tracking-setup-2027/og.jpg",
+    keywords: [
+      "advertising tracking",
+      "ad tracking",
+      "meta pixel helper",
+      "meta conversions api",
+      "what are utm parameters",
+      "meta pixel setup",
+      "campaign tracking",
+      "google signals",
+    ],
+    wordCount: 2320,
+    authorUrl: "https://www.nikvassev.com",
+    sameAs: [
+      "https://www.linkedin.com/in/nikvassev",
+      "https://twitter.com/nikvassev",
+      "https://www.instagram.com/nikvassev/",
+      "https://www.storylinepros.com/about#nik-vassev",
+      "https://guideiq.ai",
+    ],
+    faqs: [...advertisingTrackingFaqs],
+  },
   {
     slug: "how-to-read-googles-new-ai-reports-in-search-console",
     title: "How to Read Google's New AI Reports in Search\u00a0Console",

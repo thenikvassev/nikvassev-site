@@ -13,8 +13,10 @@ import { PostBody as brandAlignedBody } from "./why-brand-aligned-marketing-wins
 import { PostBody as aeoBody } from "./how-to-rank-on-ai-search-in-2026-the-aeo-playbook-for-founders";
 import { PostBody as founderLedBody } from "./founder-led-marketing-no-one-cares-about-your-product";
 import { PostBody as gscAiReportsBody } from "./how-to-read-googles-new-ai-reports-in-search-console";
+import { PostBody as advertisingTrackingBody } from "./advertising-tracking-setup-2027";
 
 export const postBodies: Record<string, ComponentType> = {
+  "advertising-tracking-setup-2027": advertisingTrackingBody,
   "how-to-read-googles-new-ai-reports-in-search-console": gscAiReportsBody,
   "how-to-get-ai-to-recommend-your-business-over-your-competitors": aiRecommendBody,
   "founder-led-marketing-no-one-cares-about-your-product": founderLedBody,
