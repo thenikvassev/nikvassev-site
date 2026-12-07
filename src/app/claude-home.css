@@ -1637,6 +1637,12 @@
 
 /* ---------- More resources (sitewide footer) ---------- */
 
+body:has(.nv-page-home) .nv-more {
+  display: none;
+}
+
+
+
 .nv-more {
   width: 100%;
   max-width: 100%;

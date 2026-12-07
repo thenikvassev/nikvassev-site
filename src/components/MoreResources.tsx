@@ -6,9 +6,9 @@ import { moreResources } from "@/lib/footer-resources";
 
 export function MoreResources() {
   const pathname = usePathname();
-  // On the homepage, usePathname() can be "" during SSR and "/" on the client.
-  const isHome = !pathname || pathname === "/";
-  if (isHome || pathname === "/resources") return null;
+  // Home is hidden in CSS (body:has(.nv-page-home)) so SSR and the
+  // client match. usePathname() is not reliably "/" during SSR of "/".
+  if (pathname === "/resources") return null;
 
   const items = moreResources.filter((item) => item.href !== pathname);
   if (items.length === 0) return null;
