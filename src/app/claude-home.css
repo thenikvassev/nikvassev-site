@@ -1494,6 +1494,7 @@
 }
 
 .nv-newsletter-body {
+  text-wrap: pretty;
   margin: 0.85rem 0 0;
   font-family: var(--nv-sans);
   font-size: 1.02rem;
@@ -1502,6 +1503,7 @@
 }
 
 .nv-newsletter-lead {
+  text-wrap: pretty;
   margin: 1.15rem 0 0;
   font-family: var(--nv-sans);
   font-size: 1.05rem;
@@ -1533,16 +1535,17 @@
 }
 
 .nv-newsletter-form button {
-  background: #cbbca3 !important;
-  color: #032415 !important;
-  border: 2px solid #cbbca3;
-  transition: background-color 160ms ease, border-color 160ms ease;
+  background: #0a3b24 !important;
+  color: #e8e4d9 !important;
+  border: 2px solid #e8e4d9;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
 .nv-newsletter-form button:hover:not(:disabled),
 .nv-newsletter-form button:focus-visible {
   background: #e8e4d9 !important;
   border-color: #e8e4d9;
+  color: #0a3b24 !important;
 }
 
 .nv-newsletter-form button:focus-visible {
@@ -1589,6 +1592,7 @@
 }
 
 .nv-audit-card p:not(.nv-audit-eyebrow) {
+  text-wrap: pretty;
   margin: 0.7rem 0 0;
   font-family: var(--nv-sans);
   font-size: 0.95rem;
@@ -1663,8 +1667,16 @@ body:has(.nv-page-home) .nv-more {
   margin-top: 1.35rem;
 }
 
+.nv-more .nv-section-title {
+  text-wrap: balance;
+}
+
 .nv-more .nv-blog-item h3 {
   text-wrap: balance;
+}
+
+.nv-more .nv-blog-item p {
+  text-wrap: pretty;
 }
 
 @media (min-width: 900px) {

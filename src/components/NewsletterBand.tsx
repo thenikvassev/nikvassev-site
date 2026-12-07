@@ -1,3 +1,4 @@
+import { keepLastWordsTogether } from "@/lib/shape-line";
 import { NewsletterForm } from "./NewsletterForm";
 
 export const AUDIT_URL = "https://www.storylinepros.com/ai-visibility-audit";
@@ -11,33 +12,36 @@ export function NewsletterBand({ formId }: Props) {
   return (
     <div id="newsletter" className="nv nv-newsletter scroll-mt-28">
       <div className="nv-newsletter-inner">
-        <h2>Brand strategy &amp; AI systems to dominate your category.</h2>
+        <h2>{keepLastWordsTogether("Brand strategy & AI systems to dominate your category.")}</h2>
         <p className="nv-newsletter-body">
-          I write a weekly newsletter called Systems Over Hustle.
+          {keepLastWordsTogether("I write a weekly newsletter called Systems Over Hustle.")}
         </p>
         <p className="nv-newsletter-body">
-          Every Thursday, it&apos;s packed with real-world brand strategy, AI
-          workflows, and practical insights to help you build a high-impact
-          company without outworking a broken process.
+          {keepLastWordsTogether(
+            "Every Thursday, it's packed with real-world brand strategy, AI workflows, and practical insights to help you build a high-impact company without outworking a broken process.",
+          )}
         </p>
         <p className="nv-newsletter-lead">
-          Join the entrepreneurs building smarter, not harder.
+          {keepLastWordsTogether("Join the entrepreneurs building smarter, not harder.")}
         </p>
         <div className="nv-newsletter-form">
           <NewsletterForm variant="dark" id={formId} />
         </div>
         <p className="nv-newsletter-note">
-          1 actionable framework delivered every Thursday.
+          {keepLastWordsTogether("1 actionable framework delivered every Thursday.")}
         </p>
 
         <aside className="nv-audit-card" aria-labelledby="audit-card-heading">
           <p className="nv-audit-eyebrow">Free AI Visibility Audit</p>
           <h3 id="audit-card-heading">
-            When buyers ask AI who to trust, does it name you or a competitor?
+            {keepLastWordsTogether(
+              "When buyers ask AI who to trust, does it name you or a competitor?",
+            )}
           </h3>
           <p>
-            It shows whether AI names you and gives you a prioritized action
-            plan to fix the gaps.
+            {keepLastWordsTogether(
+              "It shows whether AI names you and gives you a prioritized action plan to fix the gaps.",
+            )}
           </p>
           <a
             href={AUDIT_URL}

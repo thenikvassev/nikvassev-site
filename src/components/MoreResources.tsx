@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { moreResources } from "@/lib/footer-resources";
+import { keepLastWordsTogether } from "@/lib/shape-line";
 
 export function MoreResources() {
   const pathname = usePathname();
@@ -17,14 +18,14 @@ export function MoreResources() {
     <section className="nv nv-more" aria-labelledby="more-resources-heading">
       <div className="nv-more-inner">
         <h2 id="more-resources-heading" className="nv-section-title">
-          More resources
+          {keepLastWordsTogether("More resources")}
         </h2>
         <div className="nv-more-grid">
           {items.map((item) => (
             <Link key={item.href} href={item.href} className="nv-blog-item">
               <p className="nv-blog-meta">{item.meta}</p>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
+              <h3>{keepLastWordsTogether(item.title)}</h3>
+              <p>{keepLastWordsTogether(item.description)}</p>
             </Link>
           ))}
         </div>
