@@ -34,6 +34,7 @@ export const metadata: Metadata = withOgImages({
 export default function HomePage() {
   return (
     <>
+      <div className="nv-page-home" hidden />
       <PersonWebsiteJsonLd />
       <HomeHero />
       <AboutIntro />

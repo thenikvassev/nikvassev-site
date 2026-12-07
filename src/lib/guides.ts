@@ -27,7 +27,7 @@ export const longGuides: LongGuide[] = [
     excerpt:
       "Grok Bot lets you hire named AI teammates. Each one has a job, a memory, and access to your real systems. You talk to them the way you talk to an employee. They keep working after you close the laptop.",
     description:
-      "How to hire named AI teammates in Grok Bot. Setup first, then talk. Start with an EA, an SDR, and a Dev bot. Real access, real jobs, and no extra payroll.",
+      "A guide to building an AI agent workforce for your business, so real jobs keep running when you step away and you get time back without adding payroll.",
     date: "2026-09-06",
     readingMinutes: 22,
     cover: "/photos/guides/guide-01-ai-agents.png",
