@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { footerNav, siteConfig } from "@/lib/site";
-import { NewsletterForm } from "./NewsletterForm";
+import { MoreResources } from "./MoreResources";
+import { NewsletterBand } from "./NewsletterBand";
 
 function IconX({ className }: { className?: string }) {
   return (
@@ -112,28 +113,9 @@ export function Footer() {
 
   return (
     <footer className="w-full max-w-full">
-      {showNewsletterBand ? (
-        <div id="newsletter" className="nv nv-newsletter scroll-mt-28">
-          <div className="nv-newsletter-inner">
-            <h2>Brand strategy &amp; AI systems to dominate your category.</h2>
-            <p className="nv-newsletter-body">
-              I write a weekly letter called Systems Over Hustle. Every Thursday,
-              it&apos;s packed with real-world brand strategy, AI workflows, and
-              practical insights to help you build a high-impact company without
-              outworking a broken process.
-            </p>
-            <p className="nv-newsletter-lead">
-              Join the entrepreneurs building smarter, not harder.
-            </p>
-            <div className="nv-newsletter-form">
-              <NewsletterForm variant="dark" />
-            </div>
-            <p className="nv-newsletter-note">
-              1 actionable framework delivered every Thursday.
-            </p>
-          </div>
-        </div>
-      ) : null}
+      <MoreResources />
+
+      {showNewsletterBand ? <NewsletterBand /> : null}
 
       <div className="nv-legal">
         <div className="nv-legal-inner">
