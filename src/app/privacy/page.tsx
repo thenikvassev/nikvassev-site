@@ -102,8 +102,11 @@ export default function PrivacyPage() {
           The rest of the site still works.
         </p>
         <p>
-          The newsletter form and the Tally form may set cookies those tools
-          need to function.
+          The newsletter form sets a short-lived cookie so I can tell a person
+          from an automated signup. That cookie is not used for advertising.
+          The contact form at Tally may set cookies that tool needs. If an
+          extra bot check is turned on, Cloudflare Turnstile may process that
+          submission.
         </p>
 
         <h2>How long I keep it</h2>
