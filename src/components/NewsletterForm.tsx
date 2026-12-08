@@ -1,8 +1,8 @@
 "use client";
 
-import { FormEvent, useRef, useState } from "react";
-import { NitrosendPublicError } from "@nitrosend/sdk/browser";
-import { NEWSLETTER_LIST_ID, nitro } from "@/lib/nitrosend";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import { messages } from "@/lib/newsletter/constants";
+import { turnstileToken } from "@/lib/newsletter/turnstile-client";
 
 type Props = {
   variant?: "light" | "dark";
@@ -11,6 +11,8 @@ type Props = {
 };
 
 type Status = "idle" | "loading" | "success" | "error";
+
+const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim();
 
 function isValidEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -21,11 +23,26 @@ export function NewsletterForm({ variant = "light", id }: Props) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
   const submittingRef = useRef(false);
+  const companyRef = useRef<HTMLInputElement>(null);
+  const turnstileRef = useRef<HTMLDivElement>(null);
 
   const isDark = variant === "dark";
   const isLoading = status === "loading";
   const emailId = id ?? `email-${variant}`;
   const errorId = `${emailId}-error`;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/newsletter/challenge", {
+      method: "GET",
+      credentials: "same-origin",
+      cache: "no-store",
+      signal: controller.signal,
+    }).catch(() => {
+      // A missing cookie is reported when the person submits.
+    });
+    return () => controller.abort();
+  }, []);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -34,7 +51,7 @@ export function NewsletterForm({ variant = "light", id }: Props) {
     const trimmed = email.trim();
     if (!trimmed || !isValidEmail(trimmed)) {
       setStatus("error");
-      setError("Please enter a valid email address.");
+      setError(messages.invalidEmail);
       return;
     }
 
@@ -43,19 +60,45 @@ export function NewsletterForm({ variant = "light", id }: Props) {
     setError(null);
 
     try {
-      await nitro.contacts.signup({
-        listId: NEWSLETTER_LIST_ID,
-        email: trimmed,
+      let token: string | null = null;
+      if (turnstileSiteKey && turnstileRef.current) {
+        token = await turnstileToken(turnstileSiteKey, turnstileRef.current);
+      }
+
+      const response = await fetch("/api/newsletter", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: trimmed,
+          company: companyRef.current?.value ?? "",
+          turnstileToken: token,
+        }),
       });
+      const payload: unknown = await response.json().catch(() => null);
+      const accepted =
+        response.ok &&
+        !!payload &&
+        typeof payload === "object" &&
+        "ok" in payload &&
+        (payload as { ok?: unknown }).ok === true;
+      if (!accepted) {
+        const message =
+          payload &&
+          typeof payload === "object" &&
+          "error" in payload &&
+          typeof (payload as { error?: unknown }).error === "string"
+            ? (payload as { error: string }).error
+            : messages.generic;
+        setError(message);
+        setStatus("error");
+        return;
+      }
       setEmail("");
       setError(null);
       setStatus("success");
-    } catch (err) {
-      const message =
-        err instanceof NitrosendPublicError && err.message
-          ? err.message
-          : "Something went wrong. Please try again.";
-      setError(message);
+    } catch {
+      setError(messages.generic);
       setStatus("error");
     } finally {
       submittingRef.current = false;
@@ -77,7 +120,7 @@ export function NewsletterForm({ variant = "light", id }: Props) {
   }
 
   return (
-    <div className="w-full">
+    <div className="relative w-full">
       <form
         onSubmit={onSubmit}
         className="flex w-full flex-col gap-3 sm:flex-row"
@@ -111,6 +154,29 @@ export function NewsletterForm({ variant = "light", id }: Props) {
               : "border-forest bg-cream text-forest placeholder:text-ink-faint focus:ring-forest/40 focus:ring-offset-cream"
           }`}
         />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-[9999px] h-px w-px overflow-hidden"
+        >
+          <label>
+            Company
+            <input
+              ref={companyRef}
+              type="text"
+              name="company"
+              tabIndex={-1}
+              autoComplete="off"
+              autoCapitalize="off"
+              autoCorrect="off"
+              spellCheck={false}
+              defaultValue=""
+              data-1p-ignore="true"
+              data-lpignore="true"
+              data-form-type="other"
+              className="h-px w-px border-0 p-0"
+            />
+          </label>
+        </div>
         <button
           type="submit"
           disabled={isLoading}
@@ -123,6 +189,7 @@ export function NewsletterForm({ variant = "light", id }: Props) {
           {isLoading ? "Subscribing…" : "Subscribe"}
         </button>
       </form>
+      <div ref={turnstileRef} />
       <p
         id={errorId}
         role="alert"
