@@ -1,8 +1,8 @@
 "use client";
 
-import { FormEvent, useRef, useState } from "react";
-import { NitrosendPublicError } from "@nitrosend/sdk/browser";
-import { NEWSLETTER_LIST_ID, nitro } from "@/lib/nitrosend";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import { MSG, type SignupMessage } from "@/lib/newsletter/constants";
+import { TurnstileField } from "./TurnstileField";
 
 type Props = {
   variant?: "light" | "dark";
@@ -12,8 +12,14 @@ type Props = {
 
 type Status = "idle" | "loading" | "success" | "error";
 
+const KNOWN_ERRORS = new Set<string>(Object.values(MSG));
+
 function isValidEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function isSignupMessage(value: unknown): value is SignupMessage {
+  return typeof value === "string" && KNOWN_ERRORS.has(value);
 }
 
 export function NewsletterForm({ variant = "light", id }: Props) {
@@ -21,20 +27,54 @@ export function NewsletterForm({ variant = "light", id }: Props) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
   const submittingRef = useRef(false);
+  const startedAt = useRef(Date.now());
+  const faxRef = useRef<HTMLInputElement>(null);
+  const turnstileToken = useRef("");
+  const challengeRef = useRef<Promise<string | null>>(Promise.resolve(null));
 
   const isDark = variant === "dark";
   const isLoading = status === "loading";
   const emailId = id ?? `email-${variant}`;
   const errorId = `${emailId}-error`;
+  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim();
 
-  async function onSubmit(e: FormEvent) {
+  useEffect(() => {
+    let cancelled = false;
+    challengeRef.current = fetch("/api/newsletter", {
+      method: "GET",
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+    })
+      .then(async (response) => {
+        if (cancelled || !response.ok) return null;
+        const payload: unknown = await response.json();
+        if (!payload || typeof payload !== "object" || !("token" in payload)) return null;
+        const token = (payload as { token: unknown }).token;
+        return typeof token === "string" ? token : null;
+      })
+      .catch(() => null);
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  async function waitForTurnstile() {
+    if (!turnstileSiteKey || turnstileToken.current) return;
+    const deadline = Date.now() + 4000;
+    while (!turnstileToken.current && Date.now() < deadline) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+  }
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (submittingRef.current) return;
 
     const trimmed = email.trim();
     if (!trimmed || !isValidEmail(trimmed)) {
       setStatus("error");
-      setError("Please enter a valid email address.");
+      setError(MSG.invalidEmail);
       return;
     }
 
@@ -43,19 +83,35 @@ export function NewsletterForm({ variant = "light", id }: Props) {
     setError(null);
 
     try {
-      await nitro.contacts.signup({
-        listId: NEWSLETTER_LIST_ID,
-        email: trimmed,
+      const [token] = await Promise.all([challengeRef.current, waitForTurnstile()]);
+      const response = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          email: trimmed,
+          fax_number: faxRef.current?.value ?? "",
+          token,
+          startedAt: startedAt.current,
+          turnstileToken: turnstileToken.current || undefined,
+        }),
       });
-      setEmail("");
-      setError(null);
-      setStatus("success");
-    } catch (err) {
-      const message =
-        err instanceof NitrosendPublicError && err.message
-          ? err.message
-          : "Something went wrong. Please try again.";
-      setError(message);
+
+      const payload: unknown = await response.json().catch(() => null);
+      if (response.ok && payload && typeof payload === "object" && (payload as { ok?: unknown }).ok === true) {
+        setEmail("");
+        setError(null);
+        setStatus("success");
+        return;
+      }
+
+      const serverError =
+        payload && typeof payload === "object" && "error" in payload
+          ? (payload as { error: unknown }).error
+          : null;
+      setError(isSignupMessage(serverError) ? serverError : MSG.generic);
+      setStatus("error");
+    } catch {
+      setError(MSG.generic);
       setStatus("error");
     } finally {
       submittingRef.current = false;
@@ -80,7 +136,7 @@ export function NewsletterForm({ variant = "light", id }: Props) {
     <div className="w-full">
       <form
         onSubmit={onSubmit}
-        className="flex w-full flex-col gap-3 sm:flex-row"
+        className="relative flex w-full flex-col gap-3 sm:flex-row"
         aria-label="Subscribe to Systems Over Hustle"
         aria-busy={isLoading}
       >
@@ -122,6 +178,26 @@ export function NewsletterForm({ variant = "light", id }: Props) {
         >
           {isLoading ? "Subscribing…" : "Subscribe"}
         </button>
+        <div
+          className="pointer-events-none absolute left-0 top-0 h-px w-px overflow-hidden whitespace-nowrap border-0 p-0"
+          aria-hidden="true"
+        >
+          <label htmlFor={`${emailId}-fax`}>Fax number</label>
+          <input
+            ref={faxRef}
+            id={`${emailId}-fax`}
+            type="text"
+            name="fax_number"
+            tabIndex={-1}
+            autoComplete="off"
+            defaultValue=""
+          />
+        </div>
+        <TurnstileField
+          onToken={(token) => {
+            turnstileToken.current = token;
+          }}
+        />
       </form>
       <p
         id={errorId}
