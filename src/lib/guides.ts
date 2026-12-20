@@ -280,19 +280,19 @@ export const longGuides: LongGuide[] = [
     ],
   },
   {
-    slug: "grok-bot-vs-openai-dots-vs-claude-duet-2026",
+    slug: "grok-bot-vs-openai-dots-vs-claude-duet-2027",
     title:
-      "Grok Bot vs. OpenAI Dots vs. Claude Duet: 2026 AI Agent Comparison Guide",
+      "Grok Bot vs. OpenAI Dots vs. Claude Duet: 2027 AI Agent Comparison Guide",
     excerpt: "",
     description:
       "Grok Bot, OpenAI Dots and Claude Duet compared side by side: how each always-on agent works, where it fits, and which one to start with.",
     date: "2026-12-20",
     readingMinutes: 11,
-    cover: "/photos/guides/guide-grok-bot-vs-openai-dots-vs-claude-duet-2026.jpg",
+    cover: "/photos/guides/guide-grok-bot-vs-openai-dots-vs-claude-duet-2027.jpg",
     coverAlt:
-      "Comparison graphic titled Grok Bot vs. Dots vs. Claude Duet: The 2026 AI Agent Map",
-    ogImage: "/og/guide-grok-bot-vs-openai-dots-vs-claude-duet-2026.jpg",
-    href: "/resources/grok-bot-vs-openai-dots-vs-claude-duet-2026",
+      "Comparison graphic titled Grok Bot vs. Dots vs. Claude Duet: The 2027 AI Agent Map",
+    ogImage: "/images/ai-agents-comparison-2027.png",
+    href: "/resources/grok-bot-vs-openai-dots-vs-claude-duet-2027",
     footerCta: "newsletter",
     toc: [
       {

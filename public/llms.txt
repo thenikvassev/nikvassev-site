@@ -32,7 +32,7 @@ Nik Vassev is a multi-time exited tech founder, brand strategist and growth mark
 - Social: https://twitter.com/nikvassev · https://www.linkedin.com/in/nikvassev · https://www.instagram.com/nikvassev/
 
 ## Writing
-- [Grok Bot vs. OpenAI Dots vs. Claude Duet: 2026 AI Agent Comparison Guide](https://nikvassev.com/resources/grok-bot-vs-openai-dots-vs-claude-duet-2026): Grok Bot, OpenAI Dots and Claude Duet compared side by side: how each always-on agent works, where it fits, and which one to start with.
+- [Grok Bot vs. OpenAI Dots vs. Claude Duet: 2027 AI Agent Comparison Guide](https://nikvassev.com/resources/grok-bot-vs-openai-dots-vs-claude-duet-2027): Grok Bot, OpenAI Dots and Claude Duet compared side by side: how each always-on agent works, where it fits, and which one to start with.
 - [Advertising Tracking Setup 2027: How to Prepare Your Website for Advertising](https://nikvassev.com/resources/advertising-tracking-setup-2027): Set up advertising tracking before your first ad: Search Console, Meta Pixel, Conversions API, GA4, UTMs and email, in the order I'd do it.
 - [How to Read Google's New AI Reports in Search Console](https://nikvassev.com/resources/how-to-read-googles-new-ai-reports-in-search-console): Google's new Search Console AI reports show clicks, CTR and impression share by query group. Which number a founder should watch, and how to turn gaps into a PR and content list.
 - [Signal-Based Selling for Startups: How to Reach Buyers the Week They Need You](https://nikvassev.com/resources/signal-based-selling-for-startups): How to pick the few buying signals that mean a company needs you now, find them in public, write to what you found, and run each play as a daily routine.

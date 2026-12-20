@@ -1,4 +1,4 @@
-export const guideSource = `# Grok Bot vs. OpenAI Dots vs. Claude Duet: 2026 AI Agent Comparison Guide
+export const guideSource = `# Grok Bot vs. OpenAI Dots vs. Claude Duet: 2027 AI Agent Comparison Guide
 
 Meta description: Grok Bot, OpenAI Dots and Claude Duet compared side by side: how each always-on agent works, where it fits, and which one to start with.
 
@@ -14,7 +14,7 @@ The differences show up in how you organize the work. Grok Bot is built as a tea
 
 ## How do the three compare side by side?
 
-!figure:ai-agents-comparison-2026
+!figure:ai-agents-comparison-2027
 
 | | Grok Bot | OpenAI Dots | Claude Duet |
 |---|---|---|---|

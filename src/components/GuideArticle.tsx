@@ -38,8 +38,8 @@ type Props = {
 
 export function GuideArticle({ guide, Body }: Props) {
   const title =
-    guide.slug === "grok-bot-vs-openai-dots-vs-claude-duet-2026"
-      ? keepLastWordsTogether(guide.title.replace("2026 AI", "2026\u00A0AI"), 3)
+    guide.slug === "grok-bot-vs-openai-dots-vs-claude-duet-2027"
+      ? keepLastWordsTogether(guide.title.replace("2027 AI", "2027\u00A0AI"), 3)
       : guide.slug === "how-to-market-to-ai-agents" ||
           guide.slug === "signal-based-selling-for-startups"
         ? shapeLine(guide.title)
