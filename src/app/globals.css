@@ -2097,3 +2097,10 @@ ol.guide-tick-list {
     word-break: normal;
   }
 }
+
+.guide-article[data-guide="grok-bot-vs-openai-dots-vs-claude-duet-2027"] .guide-facts th,
+.guide-article[data-guide="grok-bot-vs-openai-dots-vs-claude-duet-2027"] .guide-facts td {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+}
