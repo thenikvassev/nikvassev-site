@@ -4,6 +4,7 @@ import { CardLink } from "@/components/CardLink";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { withOgImages } from "@/lib/og";
 import { formatPostMeta, guides, publishedBlogPosts } from "@/lib/resources";
+import { keepLastWordsTogether } from "@/lib/shape-line";
 import { siteConfig } from "@/lib/site";
 
 export const revalidate = 60;
@@ -23,11 +24,13 @@ export default function ResourcesPage() {
   return (
     <div className="mx-auto max-w-content px-5 py-16 md:px-8 md:py-24">
       <p className="section-label">Resources</p>
-      <h1 className="mt-4 max-w-2xl text-4xl tracking-display md:text-5xl">
-        Tools and writing for founders who want systems.
+      <h1 className="mt-4 max-w-2xl text-[1.75rem] leading-[1.15] tracking-display md:text-5xl">
+        Brand strategy and growth
+        <br />
+        {keepLastWordsTogether("marketing for visionary startups.")}
       </h1>
       <p className="mt-6 max-w-reading text-lg text-ink-muted">
-        {siteConfig.newsletterPitch}
+        {keepLastWordsTogether(siteConfig.newsletterPitch)}
       </p>
 
       <section className="mt-12 rounded-card border border-forest/15 bg-cream p-6 md:p-8">

@@ -12,23 +12,29 @@ export function NewsletterBand({ formId }: Props) {
   return (
     <div id="newsletter" className="nv nv-newsletter scroll-mt-28">
       <div className="nv-newsletter-inner">
-        <h2>{keepLastWordsTogether("Brand strategy & AI systems to dominate your category.")}</h2>
+        <h2>
+          Brand strategy and growth
+          <br />
+          {keepLastWordsTogether("marketing for visionary startups.")}
+        </h2>
         <p className="nv-newsletter-body">
-          {keepLastWordsTogether("I write a weekly newsletter called Systems Over Hustle.")}
+          {keepLastWordsTogether(
+            "I write a Thursday newsletter called Systems Over Hustle.",
+          )}
         </p>
         <p className="nv-newsletter-body">
           {keepLastWordsTogether(
-            "Every Thursday, it's packed with real-world brand strategy, AI workflows, and practical insights to help you build a high-impact company without outworking a broken process.",
+            "Every Thursday I share one move on brand strategy and growth that you can run right away.",
           )}
         </p>
         <p className="nv-newsletter-lead">
-          {keepLastWordsTogether("Join the entrepreneurs building smarter, not harder.")}
+          {keepLastWordsTogether("Join Systems Over Hustle.")}
         </p>
         <div className="nv-newsletter-form">
           <NewsletterForm variant="dark" id={formId} />
         </div>
         <p className="nv-newsletter-note">
-          {keepLastWordsTogether("1 actionable framework delivered every Thursday.")}
+          {keepLastWordsTogether("One Thursday newsletter for founders.")}
         </p>
 
         <aside className="nv-audit-card" aria-labelledby="audit-card-heading">

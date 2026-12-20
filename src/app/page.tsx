@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
-import { CardLink } from "@/components/CardLink";
 import { HomeHero } from "@/components/HomeHero";
 import { AboutIntro } from "@/components/AboutIntro";
+import { HomeBento } from "@/components/HomeBento";
 import { PersonWebsiteJsonLd } from "@/components/PersonWebsiteJsonLd";
 import { TrackRecord } from "@/components/TrackRecord";
 import { withOgImages } from "@/lib/og";
-import { formatPostMeta, guides, publishedBlogPosts } from "@/lib/resources";
 
 export const revalidate = 60;
 
@@ -40,82 +38,7 @@ export default function HomePage() {
       <AboutIntro />
       <TrackRecord />
 
-      <section id="work" className="nv nv-ways scroll-mt-28">
-        <p className="nv-ways-eyebrow">What I&apos;m building now</p>
-        <h2>Three ways to work with me</h2>
-        <div className="nv-ways-grid">
-          <article className="nl-benefit-card">
-            <p className="nl-benefit-label">For early-stage startups</p>
-            <h3>Guide IQ</h3>
-            <p className="nl-benefit-body">
-              Transform your early-stage startup with a complete brand foundation
-              and actionable 90-day go-to-market strategy, seamlessly embedded
-              into the AI tools you already use every day.
-            </p>
-            <Link href="/brand-strategy">Build your strategy →</Link>
-          </article>
-          <article className="nl-benefit-card">
-            <p className="nl-benefit-label">For emerging tech</p>
-            <h3>Storyline Pros</h3>
-            <p className="nl-benefit-body">
-              Storyline Pros is a communications firm that helps disruptive
-              companies become impossible to ignore. We get you in the press and
-              named by AI. GeoView shows you what moved.
-            </p>
-            <Link href="/ai-visibility">See how it works →</Link>
-          </article>
-          <article className="nl-benefit-card">
-            <p className="nl-benefit-label">My weekly newsletter</p>
-            <h3>Systems Over Hustle</h3>
-            <p className="nl-benefit-body">
-              Every Thursday, I share one actionable framework on brand
-              strategy, growth marketing, AI systems, and building a life you
-              don&apos;t need a vacation from.
-            </p>
-            <Link href="/newsletter">Get the newsletter →</Link>
-          </article>
-        </div>
-      </section>
-
-      <section className="nv nv-home-block nv-resources border-t border-tan/40">
-        <div className="nv-resources-inner">
-          <p className="nv-eyebrow">Founder resources</p>
-          <h2 className="nv-section-title">Explore my blog and free guides</h2>
-          <div className="nv-resources-grid">
-            {guides.map((g) => (
-              <CardLink
-                key={g.slug}
-                href={g.href}
-                title={g.title}
-                benefit={g.benefit}
-                image={g.image}
-                imageAlt={g.imageAlt}
-              />
-            ))}
-          </div>
-          <div className="nv-blog-strip">
-            <p className="nv-eyebrow">From the blog</p>
-            <div className="nv-blog-list">
-              {publishedBlogPosts().slice(0, 2).map((post) => (
-                <Link
-                  key={post.slug}
-                  href={`/resources/${post.slug}`}
-                  className="nv-blog-item"
-                >
-                  <p className="nv-blog-meta">
-                    {formatPostMeta(post.date, post.readingMinutes)}
-                  </p>
-                  <h3>{post.title}</h3>
-                  <p>{post.excerpt}</p>
-                </Link>
-              ))}
-            </div>
-            <Link href="/resources" className="nv-resources-more">
-              Browse all resources →
-            </Link>
-          </div>
-        </div>
-      </section>
+      <HomeBento />
 
       <section className="nv nv-speaking" aria-labelledby="speaking-heading">
         <div className="nv-speaking-photo">
