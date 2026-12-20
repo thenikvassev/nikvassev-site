@@ -4,7 +4,7 @@ import type { ComponentType } from "react";
 import { GuideToc } from "@/components/GuideToc";
 import type { LongGuide } from "@/lib/guides";
 import { formatArticleMeta } from "@/lib/resources";
-import { shapeLine } from "@/lib/shape-line";
+import { keepLastWordsTogether, shapeLine } from "@/lib/shape-line";
 import { siteConfig } from "@/lib/site";
 
 function GuideJsonLd({ guide }: { guide: LongGuide }) {
@@ -38,10 +38,12 @@ type Props = {
 
 export function GuideArticle({ guide, Body }: Props) {
   const title =
-    guide.slug === "how-to-market-to-ai-agents" ||
-    guide.slug === "signal-based-selling-for-startups"
-      ? shapeLine(guide.title)
-      : guide.title;
+    guide.slug === "grok-bot-vs-openai-dots-vs-claude-duet-2026"
+      ? keepLastWordsTogether(guide.title.replace("2026 AI", "2026\u00A0AI"), 3)
+      : guide.slug === "how-to-market-to-ai-agents" ||
+          guide.slug === "signal-based-selling-for-startups"
+        ? shapeLine(guide.title)
+        : guide.title;
 
   return (
     <article className="guide-article" data-guide={guide.slug}>
@@ -80,17 +82,25 @@ export function GuideArticle({ guide, Body }: Props) {
           ← Resources
         </Link>
         <div className="guide-footer-ctas">
-          <a
-            href="https://guideiq.ai"
-            className="pill-btn-primary"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Guide IQ
-          </a>
-          <Link href="/newsletter" className="pill-btn-secondary">
-            {siteConfig.newsletter}
-          </Link>
+          {guide.footerCta === "newsletter" ? (
+            <Link href="/newsletter" className="pill-btn-primary">
+              Join Systems Over Hustle
+            </Link>
+          ) : (
+            <>
+              <a
+                href="https://guideiq.ai"
+                className="pill-btn-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Guide IQ
+              </a>
+              <Link href="/newsletter" className="pill-btn-secondary">
+                {siteConfig.newsletter}
+              </Link>
+            </>
+          )}
         </div>
       </footer>
     </article>
