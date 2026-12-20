@@ -18,6 +18,8 @@ export type LongGuide = {
   toc: GuideTocItem[];
   /** Preview only: noindex, and left out of the sitemap. Remove to publish. */
   noindex?: boolean;
+  /** Guide footer primary CTA. Defaults to Guide IQ plus the newsletter. */
+  footerCta?: "newsletter";
 };
 
 export const longGuides: LongGuide[] = [
@@ -275,6 +277,52 @@ export const longGuides: LongGuide[] = [
         id: "where-this-leaves-you",
         label: "Where this leaves you",
       },
+    ],
+  },
+  {
+    slug: "grok-bot-vs-openai-dots-vs-claude-duet-2026",
+    title:
+      "Grok Bot vs. OpenAI Dots vs. Claude Duet: 2026 AI Agent Comparison Guide",
+    excerpt: "",
+    description:
+      "Grok Bot, OpenAI Dots and Claude Duet compared side by side: how each always-on agent works, where it fits, and which one to start with.",
+    date: "2026-12-20",
+    readingMinutes: 11,
+    cover: "/photos/guides/guide-grok-bot-vs-openai-dots-vs-claude-duet-2026.jpg",
+    coverAlt:
+      "Comparison graphic titled Grok Bot vs. Dots vs. Claude Duet: The 2026 AI Agent Map",
+    ogImage: "/og/guide-grok-bot-vs-openai-dots-vs-claude-duet-2026.jpg",
+    href: "/resources/grok-bot-vs-openai-dots-vs-claude-duet-2026",
+    footerCta: "newsletter",
+    toc: [
+      {
+        id: "what-do-grok-bot-openai-dots-and-claude-duet-actually-have-in-common",
+        label: "In common",
+      },
+      {
+        id: "how-do-the-three-compare-side-by-side",
+        label: "Side by side",
+      },
+      {
+        id: "why-is-grok-bot-my-pick-for-running-a-business",
+        label: "Why Grok Bot",
+      },
+      {
+        id: "when-is-openai-dots-the-better-choice",
+        label: "OpenAI Dots",
+      },
+      {
+        id: "when-does-claude-duet-make-more-sense",
+        label: "Claude Duet",
+      },
+      { id: "which-one-should-you-pick", label: "Which to pick" },
+      {
+        id: "where-do-people-go-wrong-with-always-on-agents",
+        label: "Mistakes",
+      },
+      { id: "who-should-skip-this-comparison", label: "Who should skip" },
+      { id: "what-should-you-try-this-week", label: "This week" },
+      { id: "sources", label: "Sources" },
     ],
   },
 ];

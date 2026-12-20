@@ -117,6 +117,20 @@ export const guides: Guide[] = [
       "Cream card on a dark green grid titled Signal-Based Selling for Startups, with a Sales tape label",
     imagePulled: true,
   },
+  {
+    slug: "grok-bot-vs-openai-dots-vs-claude-duet-2026",
+    title: shapeLine(
+      "Grok Bot vs. OpenAI Dots vs. Claude Duet: 2026 AI Agent Comparison Guide",
+    ),
+    benefit: shapeLine(
+      "How each always-on agent works, where it fits, and which one to start with.",
+    ),
+    href: "/resources/grok-bot-vs-openai-dots-vs-claude-duet-2026",
+    image: "/photos/guides/guide-grok-bot-vs-openai-dots-vs-claude-duet-2026.jpg",
+    imageAlt:
+      "Comparison graphic titled Grok Bot vs. Dots vs. Claude Duet: The 2026 AI Agent Map",
+    imagePulled: true,
+  },
 ];
 
 export const blogPosts: BlogPost[] = [
