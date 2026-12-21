@@ -1,4 +1,4 @@
-export const guideSource = `# Grok Bot vs. OpenAI Dots vs. Claude Duet: 2026 AI Agent Comparison Guide
+export const guideSource = `# Grok Bot vs. OpenAI Dots vs. Claude Duet: 2027 AI Agent Comparison Guide
 
 Meta description: Grok Bot, OpenAI Dots and Claude Duet compared side by side: how each always-on agent works, where it fits, and which one to start with.
 
@@ -14,7 +14,7 @@ The differences show up in how you organize the work. Grok Bot is built as a tea
 
 ## How do the three compare side by side?
 
-!figure:ai-agents-comparison-2026
+!figure:ai-agents-comparison-2027
 
 | | Grok Bot | OpenAI Dots | Claude Duet |
 |---|---|---|---|
@@ -82,8 +82,8 @@ If you want one assistant that keeps an eye on your inbox and calendar and start
 
 Early users from the research preview reported a few drawbacks that are worth checking now that Duet is out of preview.
 
-- A heavy Claude Code user on the Max plan said the vast majority of the work still needed to be prompted directly, because anything that goes out, like sending, posting, booking or paying, waits for a one-tap yes (Reddit).
-- The same user said using their own Chrome required it to be open on a desktop, and that scheduled runs never acted inside logged-in accounts unattended.
+- A heavy Claude Code user on the Max plan said the vast majority of the work still needed to be prompted directly, because anything that goes out, like sending, posting, booking or paying, waits for a one\u2011tap yes (Reddit).
+- The same user said using their own Chrome required it to be open on a desktop, and that scheduled runs never acted inside logged\u2011in accounts unattended.
 - Duet draws on the same usage limits as the rest of your Claude plan, and its background checks count toward those limits (Reddit). Vantaige notes that complaints about heavy usage are common (Vantaige).
 
 ## Which one should you pick?

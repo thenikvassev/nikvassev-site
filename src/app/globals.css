@@ -1755,25 +1755,25 @@ ol.guide-tick-list {
 /* These guides only: balanced headings, pretty body, readable table cells. */
 .guide-article[data-guide="how-to-market-to-ai-agents"] .guide-title,
 .guide-article[data-guide="signal-based-selling-for-startups"] .guide-title,
-.guide-article[data-guide="grok-bot-vs-openai-dots-vs-claude-duet-2026"] .guide-title,
+.guide-article[data-guide="grok-bot-vs-openai-dots-vs-claude-duet-2027"] .guide-title,
 .guide-article[data-guide="how-to-market-to-ai-agents"] h2,
 .guide-article[data-guide="signal-based-selling-for-startups"] h2,
-.guide-article[data-guide="grok-bot-vs-openai-dots-vs-claude-duet-2026"] h2 {
+.guide-article[data-guide="grok-bot-vs-openai-dots-vs-claude-duet-2027"] h2 {
   text-wrap: balance;
 }
 
 @media (max-width: 430px) {
-  .guide-article[data-guide="grok-bot-vs-openai-dots-vs-claude-duet-2026"] .guide-title {
+  .guide-article[data-guide="grok-bot-vs-openai-dots-vs-claude-duet-2027"] .guide-title {
     font-size: clamp(1.7rem, 7.4vw, 2.05rem);
   }
 }
 
 .guide-article[data-guide="how-to-market-to-ai-agents"] p,
 .guide-article[data-guide="signal-based-selling-for-startups"] p,
-.guide-article[data-guide="grok-bot-vs-openai-dots-vs-claude-duet-2026"] p,
+.guide-article[data-guide="grok-bot-vs-openai-dots-vs-claude-duet-2027"] p,
 .guide-article[data-guide="how-to-market-to-ai-agents"] li,
 .guide-article[data-guide="signal-based-selling-for-startups"] li,
-.guide-article[data-guide="grok-bot-vs-openai-dots-vs-claude-duet-2026"] li {
+.guide-article[data-guide="grok-bot-vs-openai-dots-vs-claude-duet-2027"] li {
   text-wrap: pretty;
   orphans: 3;
   widows: 3;
@@ -2096,4 +2096,11 @@ ol.guide-tick-list {
     overflow-wrap: break-word;
     word-break: normal;
   }
+}
+
+.guide-article[data-guide="grok-bot-vs-openai-dots-vs-claude-duet-2027"] .guide-facts th,
+.guide-article[data-guide="grok-bot-vs-openai-dots-vs-claude-duet-2027"] .guide-facts td {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
 }

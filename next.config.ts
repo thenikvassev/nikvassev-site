@@ -41,6 +41,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/resources/grok-bot-vs-openai-dots-vs-claude-duet-2026",
+        destination: "/resources/grok-bot-vs-openai-dots-vs-claude-duet-2027",
+        permanent: true,
+      },
+      {
         source: "/resources/distribution-engine",
         destination:
           "/resources/build-a-distribution-engine-the-ultimate-marketing-guide-for-founders",

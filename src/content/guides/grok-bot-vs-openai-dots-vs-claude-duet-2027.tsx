@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { GuideReveal } from "@/components/GuideReveal";
-import { guideSource as source } from "@/content/guides/grok-bot-vs-openai-dots-vs-claude-duet-2026.source";
+import { guideSource as source } from "@/content/guides/grok-bot-vs-openai-dots-vs-claude-duet-2027.source";
 import { keepLastWordsTogether, shapeLine } from "@/lib/shape-line";
 
 const SITE = "https://nikvassev.com";
@@ -27,12 +27,12 @@ type FigureSpec = {
 };
 
 const FIGURES: Record<string, FigureSpec> = {
-  "ai-agents-comparison-2026": {
-    src: "/images/ai-agents-comparison-2026.png",
-    alt: "Comparison graphic titled Grok Bot vs. Dots vs. Claude Duet: The 2026 AI Agent Map, with three columns covering how each always-on agent works, what sets it apart, and where it falls short",
+  "ai-agents-comparison-2027": {
+    src: "/images/ai-agents-comparison-2027.png",
+    alt: "Comparison graphic titled Grok Bot vs. Dots vs. Claude Duet: The 2027 AI Agent Map, with three columns covering how each always-on agent works, what sets it apart, and where it falls short",
     width: 3600,
     height: 3090,
-    caption: "Grok Bot vs. Dots vs. Claude Duet: The 2026 AI Agent Map",
+    caption: "Grok Bot vs. Dots vs. Claude Duet: The 2027 AI Agent Map",
   },
 };
 
@@ -227,11 +227,11 @@ function GuideTable({ headers, rows }: { headers: string[]; rows: string[][] }) 
                 {row.map((cell, index) =>
                   index === 0 ? (
                     <th scope="row" key={`${row[0]}-${index}`}>
-                      {cell}
+                      {keepLastWordsTogether(cell, 3)}
                     </th>
                   ) : (
                     <td data-col={headers[index]} key={`${row[0]}-${index}`}>
-                      {cell}
+                      {keepLastWordsTogether(cell, 3)}
                     </td>
                   ),
                 )}
@@ -246,14 +246,14 @@ function GuideTable({ headers, rows }: { headers: string[]; rows: string[][] }) 
 
 function renderBlock(block: Block, index: number) {
   if (block.type === "p") {
-    return <p key={index}>{renderInlines(block.text)}</p>;
+    return <p key={index}>{renderInlines(keepLastWordsTogether(block.text, 3))}</p>;
   }
   if (block.type === "ul" || block.type === "ol") {
     const Tag = block.type;
     return (
       <Tag className="guide-tick-list" key={index}>
         {block.items.map((item) => (
-          <li key={item}>{renderInlines(item)}</li>
+          <li key={item}>{renderInlines(keepLastWordsTogether(item, 3))}</li>
         ))}
       </Tag>
     );

@@ -5,7 +5,7 @@ import { GuideBody as brandStrategyBody } from "./build-an-iconic-brand";
 import { GuideBody as distributionEngineBody } from "./distribution-engine";
 import { GuideBody as marketToAgentsBody } from "./market-to-ai-agents";
 import { GuideBody as signalSellingBody } from "./signal-based-selling";
-import { GuideBody as agentComparisonBody } from "./grok-bot-vs-openai-dots-vs-claude-duet-2026";
+import { GuideBody as agentComparisonBody } from "./grok-bot-vs-openai-dots-vs-claude-duet-2027";
 
 export const guideBodies: Record<string, ComponentType> = {
   "how-to-build-your-ai-agent-workforce": aiAgentsBody,
@@ -16,5 +16,5 @@ export const guideBodies: Record<string, ComponentType> = {
   "how-to-configure-an-ai-sales-agent-guide": salesAgentBody,
   "how-to-market-to-ai-agents": marketToAgentsBody,
   "signal-based-selling-for-startups": signalSellingBody,
-  "grok-bot-vs-openai-dots-vs-claude-duet-2026": agentComparisonBody,
+  "grok-bot-vs-openai-dots-vs-claude-duet-2027": agentComparisonBody,
 };
