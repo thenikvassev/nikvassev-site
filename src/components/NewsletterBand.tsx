@@ -19,12 +19,12 @@ export function NewsletterBand({ formId }: Props) {
         </h2>
         <p className="nv-newsletter-body">
           {keepLastWordsTogether(
-            "I write a Thursday newsletter called Systems Over Hustle.",
+            "I write a weekly newsletter for founders.",
           )}
         </p>
         <p className="nv-newsletter-body">
           {keepLastWordsTogether(
-            "Every Thursday I share one move on brand strategy and growth that you can run right away.",
+            "Every Thursday you get one brand strategy or growth move you can run right away.",
           )}
         </p>
         <p className="nv-newsletter-lead">
