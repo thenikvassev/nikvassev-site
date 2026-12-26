@@ -60,7 +60,7 @@ export default function AiVisibilityPage() {
       <p className="mt-6 max-w-reading text-lg text-ink-muted">
         Buyers and investors ask AI before they visit your site.{" "}
         <a
-          href="https://www.storylinepros.com/ai-visibility"
+          href="https://www.storylinepros.com/"
           className="font-medium text-forest underline underline-offset-4"
           target="_blank"
           rel="noopener noreferrer"
