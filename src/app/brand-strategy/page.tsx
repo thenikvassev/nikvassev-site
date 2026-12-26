@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { MediaFrame } from "@/components/MediaFrame";
 import { withOgImages } from "@/lib/og";
 
@@ -150,12 +149,14 @@ export default function BrandStrategyPage() {
 
       <p className="mt-10 text-sm text-ink-muted">
         Later-stage and need AI visibility instead?{" "}
-        <Link
-          href="/ai-visibility"
+        <a
+          href="https://www.storylinepros.com/"
           className="font-medium text-forest underline underline-offset-4"
+          target="_blank"
+          rel="noopener noreferrer"
         >
           See Storyline Pros
-        </Link>
+        </a>
         .
       </p>
     </div>

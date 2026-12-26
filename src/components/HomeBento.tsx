@@ -4,6 +4,7 @@ import { keepLastWordsTogether } from "@/lib/shape-line";
 import "./HomeBento.css";
 
 const AUDIT_URL = "https://www.storylinepros.com/ai-visibility-audit";
+const STORYLINE_HOME_URL = "https://www.storylinepros.com/";
 
 function CardCopy({
   title,
@@ -273,7 +274,12 @@ export function HomeBento() {
           </div>
         </Link>
 
-        <Link className="nv-bento-card nv-bento-sp" href="/ai-visibility">
+        <a
+          className="nv-bento-card nv-bento-sp"
+          href={STORYLINE_HOME_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <div className="nv-bento-inner">
             <StorylineFan />
             <CardCopy
@@ -281,7 +287,7 @@ export function HomeBento() {
               subtitle="My agency that gets startups in the press and named by AI."
             />
           </div>
-        </Link>
+        </a>
 
         <Link className="nv-bento-card nv-bento-res" href="/resources">
           <div className="nv-bento-inner">
